@@ -27,3 +27,11 @@ response_format="verbose_json": it returns more than plain text. You also get th
 The 30 second clip test returns a transcription text that matches what you hear in the clip from Step 2. The language is detected correctly. The duration is correct.
 
 Transcription without and with Prompts to improve accuracy: both transcrptions worked correctly, and and were saved inside folder results, together with a comparisson file. The conclusion and learning was that adding context prompt gave a small improvement on this recording. Prompts help most when they contain the specific names and rare words in the audio. For more details on this please read 
+
+Audio Chunking:
+audio[i:i+chunk_size] cuts out each piece. The last chunk is usually shorter, which is fine. Each chunk is saved as its own .wav file in the Chunks folder. Printed the chunks with duration and listen to a couple to ensure they work
+
+Transcribing Chunks with Timestamps:
+learning: adding the offset. Whisper's timestamps for each chunk start at 0:00. Without a correction, chunk 2's first sentence would show 0:00 instead of 0:30. Adding offset = i * chunk_duration moves every timestamp to its real position in the full recording. Saved the output onto transcription_chunked.md
+Learning: fmt() turns seconds into mm:ss, so 95.3 becomes 01:35. The loop prints every segment with its real time, and the Markdown file uses the same format so you can find any part of the audio quickly.
+
