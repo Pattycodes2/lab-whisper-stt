@@ -17,3 +17,9 @@ Add Add timestamps to the chunk results.
 
 ### Steps & learnings
 
+Set up the environment: install packages, Set up OpenAI Whisper API access, # Set up OpenAI client and directories for storing recordings were created (recordings & results).
+Downloading Sample Meeting Audio: verified and saved inside the recordings folder.
+
+
+Opening the file with 'rb' (read binary) is the format the API expects.
+response_format="verbose_json" returns more than plain text. You also get the detected language, the duration, and segments with timestamps, which you'll use in the timestamps step later.
