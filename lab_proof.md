@@ -35,3 +35,8 @@ Transcribing Chunks with Timestamps:
 learning: adding the offset. Whisper's timestamps for each chunk start at 0:00. Without a correction, chunk 2's first sentence would show 0:00 instead of 0:30. Adding offset = i * chunk_duration moves every timestamp to its real position in the full recording. Saved the output onto transcription_chunked.md
 Learning: fmt() turns seconds into mm:ss, so 95.3 becomes 01:35. The loop prints every segment with its real time, and the Markdown file uses the same format so you can find any part of the audio quickly.
 
+Exporting with Timestamps: aall worked fine, and added a checkpoint that checks:
+TXT: the header and timestamped lines display correctly.
+SRT: the number of --> arrows equals the number of segments, which means every subtitle was written.
+JSON: json.load() only succeeds if the file is valid JSON. If it loads, it's readable.
+
