@@ -26,4 +26,4 @@ Opening the file with 'rb' (read binary) is the format the API expects.
 response_format="verbose_json": it returns more than plain text. You also get the detected language, the duration, and segments with timestamps, which will be used in the timestamps step later.
 The 30 second clip test returns a transcription text that matches what you hear in the clip from Step 2. The language is detected correctly. The duration is correct.
 
-Transcription with Prompts to improve accuracy: worked correctly, and I also save it inside the results folder, file named transcription_with_prompt.md as proof and for better comparisson in next step.
+Transcription without and with Prompts to improve accuracy: both transcrptions worked correctly, and and were saved inside folder results, together with a comparisson file. The conclusion and learning was that adding context prompt gave a small improvement on this recording. Prompts help most when they contain the specific names and rare words in the audio. For more details on this please read 
